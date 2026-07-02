@@ -1,0 +1,23 @@
+services:
+  website1:
+    container_name: website1
+
+    build: .
+
+    restart: unless-stopped
+
+    expose:
+      - "5000"
+
+    volumes:
+      - ./data:/app/data
+
+    environment:
+      TZ: Africa/Johannesburg
+
+    networks:
+      - web-network
+
+networks:
+  web-network:
+    external: true
